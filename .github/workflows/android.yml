@@ -31,7 +31,7 @@ jobs:
       - name: Extract project
         run: unzip -o vocal-android-starter.zip -d .
       - name: Fix Java version
-        run: sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' app/build.gradle.kts
+        run: find . -name build.gradle.kts -exec sed -i 's/VERSION_1_8/VERSION_17/g' {} +
       - name: Build APK
         run: gradle assembleDebug
 
